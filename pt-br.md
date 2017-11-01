@@ -49,5 +49,5 @@ Tabela 2
 # Implementação
 
 
-# Recomendações e preocupações
+# Recomendações e Preocupações
 Em códigos de barras **NÃO SE PODE UTILIZAR A COR VERMELHA**. Como os lasers, dos scanners, utilizam o espectro vermelho, utilizar a cor vermelha nas barras, ou como cor de fundo, pode impossibilitar a leitura do código de barras, por meio desses aparelhos.
