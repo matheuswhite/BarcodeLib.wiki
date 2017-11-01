@@ -23,15 +23,25 @@ As *quiet zones* são os espaços em brancos antes e depois das barras. As *quit
 
 Os marcadores de posição, assim como as *quiet zones*, garantem que o código de barras será lido de forma correta pelos scanners. Existem três marcadores de posição: 1 no início, 1 no centro (após o 7º dígito) e 1 no final. Estes marcadores são formados por barras verticais. 
 
-O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura, 1 barra clara e 1 barra escura**. Um exemplo deste marcador se encontra na Fig.1.
+O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura, 1 barra clara e 1 barra escura**. Um exemplo deste marcador se encontra na Figura 1.
 
-![Fig.1]()
+![Figura 1]()
 
-O marcador do centro, exemplificado na Fig.2, possui 5 barras e o seguinte formato: **1 barra clara, 1 barra escura, 1 barra clara, 1 barra escura, 1 barra clara**.
+O marcador do centro, exemplificado na Figura 2, possui 5 barras e o seguinte formato: **1 barra clara, 1 barra escura, 1 barra clara, 1 barra escura, 1 barra clara**.
 
-![Fig.2]()
+![Figura 2]()
 
+Dividimos o códigos em 1 dígito e 2 grupos. O primeiro dígito fica separado, os próximos 6 dígitos ficam no primeiro grupo e os últimos dígitos ficam no segundo grupo. O primeiro dígito do código de barras não é representado por barras verticais. Sua função é descrita no próximo paragrafo.
 
+Para desenhar as barras do primeiro grupo, existe dois tipos de codificação possíveis: **L-code, G-code**. A codificação dos dígitos são independentes entre si. Ou seja, a codificação do segundo dígito pode seguir a codificação **L-code**, enquanto o terceiro dígito pode seguir a codificação **G-code**. A codificação de cada dígito, será determinada pelo primeiro dígito. A **Tabela 1** é utilizada para fazer a correspondência entre: o primeiro dígito do código e as codificações que serão utilizadas.
+
+Tabela 1
+
+Todos os dígitos do segundo grupo são codificados de acordo com tipo **R-code**. As tabelas da codificação **L-code, G-code e R-code** são descritas na Tabela 2. Um exemplo desta codificação é mostrado na Figura 3.
+
+Tabela 2
+
+![Figura 3]()
 
 # Implementação
 
