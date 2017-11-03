@@ -5,8 +5,11 @@
 * [[Algoritmo|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#algoritmo]]
   * [[Quiet Zones|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#quiet-zones]]
   * [[Marcadores de Posição|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#marcadores-de-posi%C3%A7%C3%A3o]]
-    * [[Figura 1|]]
+    * [[Figura 1|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#figura-1]]
   * [[Codificação dos Dígitos|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#codifica%C3%A7%C3%A3o-dos-d%C3%ADgitos]]
+    * [[Tabela 1|]]
+    * [[Tabela 2|]]
+    * [[Figura 2|]]
 * [[Implementação|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#implementa%C3%A7%C3%A3o]]
   * [[Organização do código|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#organiza%C3%A7%C3%A3o-do-c%C3%B3digo]]
   * [[Encapsulamento|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#encapsulamento]]
@@ -56,6 +59,7 @@ Dividimos o códigos em: 1 dígito e 2 grupos. O primeiro dígito fica separado,
 
 Para desenhar as barras do primeiro grupo, existe dois tipos de codificação possíveis: **L-code, G-code**. A codificação dos dígitos são independentes entre si. Ou seja, a codificação do segundo dígito pode seguir a codificação **L-code**, enquanto o terceiro dígito pode seguir a codificação **G-code**. A codificação de cada dígito, será determinada pelo primeiro dígito. A **Tabela 1** é utilizada para fazer a correspondência entre: o primeiro dígito do código e as codificações que serão utilizadas.
 
+### Tabela 1
 | Primeiro dígito | Primeiro grupo de 6 dígitos |
 |:---------------:|:---------------------------:|
 |        0        |            LLLLLL           |
@@ -69,10 +73,9 @@ Para desenhar as barras do primeiro grupo, existe dois tipos de codificação po
 |        8        |            LGLGGL           |
 |        9        |            LGGLGL           |
 
-Tabela 1
-
 Todos os dígitos do segundo grupo são codificados de acordo com a codificação **R-code**. As tabelas da codificação **L-code, G-code e R-code** são descritas na **Tabela 2**. Um exemplo das codificações é mostrado na Figura 2.
 
+### Tabela 2
 | Dígito | L-code | G-code | R-code |
 |:------:|:------:|:------:|:------:|
 |   0    | 0001101| 0100111| 1110010|
@@ -86,11 +89,8 @@ Todos os dígitos do segundo grupo são codificados de acordo com a codificaçã
 |   8    | 0110111| 0001001| 1001000|
 |   9    | 0001011| 0010111| 1110100|
 
-Tabela 2
-
+### Figura 2
 ![Figura 2](https://github.com/tenoriomatheus/BarcodeLib/blob/master/imgs/example.png)
-
-Figura 2
 
 # Implementação
 
