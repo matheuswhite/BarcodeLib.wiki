@@ -104,10 +104,6 @@ Outro parâmetro necessário é: a **cor** que será utilizada para pintar o pix
 
 ***
 
-Foi definido quatro constantes: **WHITE**, **BLACK**, **BAR_WIDTH**, **BAR_HEIGHT**. As duas primeiras constantes representam a cor clara e a cor escura que será utilizada no código de barras, respectivamente. As duas últimas, representam a largura e altura de cada barra, respectivamente. Existem mais três constantes que _**NÃO PODEM SER ALTERADAS**_, elas são: **LEFT_QUIET_ZONE_LENGTH**, **RIGHT_QUIET_ZONE_LENGTH**, **CODE_LENGTH**. Se uma destas constantes forem alteras, a biblioteca apresentará problemas na renderização do código de barras.
-
-***
-
 A função principal da biblioteca recebe, como entrada, um array de 13 dígitos, representando o código de barras.
 Como o código de barras pode ser representado de outras formas (_**string**_ ou _**uint64_t**_), foram criadas 4 funções utilitárias, visando o quesito "facilidade de utilização:
 
@@ -145,3 +141,7 @@ Para testar a biblioteca foi criado uma sandbox, utilizando C++ e OpenCV. Após 
 
 # Recomendações e Preocupações
 Em códigos de barras **NÃO SE PODE UTILIZAR A COR VERMELHA**. Como os lasers, dos scanners, utilizam o espectro vermelho, utilizar a cor vermelha nas barras, ou como cor de fundo, pode impossibilitar a leitura do código de barras, por meio desses aparelhos.
+
+Foi definido quatro constantes: **WHITE**, **BLACK**, **BAR_WIDTH**, **BAR_HEIGHT**. As duas primeiras constantes representam a cor clara e a cor escura que será utilizada no código de barras, respectivamente. As duas últimas, representam a largura e altura de cada barra, respectivamente. 
+
+Existem mais três constantes que _**NÃO PODEM SER ALTERADAS**_, elas são: **LEFT_QUIET_ZONE_LENGTH**, **RIGHT_QUIET_ZONE_LENGTH**, **CODE_LENGTH**. Se uma destas constantes forem alteras, a biblioteca apresentará problemas na renderização do código de barras.
