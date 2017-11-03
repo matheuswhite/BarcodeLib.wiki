@@ -76,13 +76,15 @@ Figura 3
 
 # Implementação
 
-* Uso de variáveis estáticas
+
+Um ponto importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis, e algumas funções, dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficaram "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis, ou funções, somente no módulo onde foram declaradas.
+
+
 * Uso de uma tabela (L-code) e obter as outras através desta
 * Separação em .h e .c
 * Funções Utilitárias
   * Array de dígitos em string (vice-e-versa)
   * Número de 64 bits em array de dígitos
-* Esconder funções locais no .c (usando static)
 * Inverter um byte
 * Desenhar uma barra vertical (clara ou escura)
 * Utilizar uma função genérica para pintar(set) um pixel
