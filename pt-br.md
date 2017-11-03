@@ -1,3 +1,6 @@
+# Sumário
+* [[Objetivos|Objetivos]]
+
 # Objetivos
 Os objetivos desta biblioteca são: 
 * Provê uma biblioteca para desenhar códigos de barras, em sistemas embarcados;
