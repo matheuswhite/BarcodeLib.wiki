@@ -82,7 +82,7 @@ Figura 3
 * Funções Utilitárias
   * Array de dígitos em string (vice-e-versa)
   * Número de 64 bits em array de dígitos
-* Esconder as funções utilitárias no .c
+* Esconder funções locais no .c (usando static)
 * Inverter um byte
 * Desenhar uma barra vertical (clara ou escura)
 * Utilizar uma função genérica para pintar(set) um pixel
