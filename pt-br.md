@@ -5,6 +5,7 @@
 * [[Algoritmo|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#algoritmo]]
   * [[Quiet Zones|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#quiet-zones]]
   * [[Marcadores de Posição|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#marcadores-de-posi%C3%A7%C3%A3o]]
+    * [[Figura 1|]]
   * [[Codificação dos Dígitos|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#codifica%C3%A7%C3%A3o-dos-d%C3%ADgitos]]
 * [[Implementação|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#implementa%C3%A7%C3%A3o]]
   * [[Organização do código|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#organiza%C3%A7%C3%A3o-do-c%C3%B3digo]]
@@ -47,9 +48,8 @@ Os marcadores de posição, assim como as _quiet zones_, garantem que o código 
 
 O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura**, **1 barra clara**, **1 barra escura**. O marcador do centro, exemplificado na Figura 2, possui 5 barras e o seguinte formato: **1 barra clara**, **1 barra escura**, **1 barra clara**, **1 barra escura**, **1 barra clara**. Um exemplo dos marcadores se encontra na Figura 1, cujo os macadores de início, centro e final são descrito na figura, respectivamente, por: C1, C2 e C3.
 
+### Figura 1
 ![Figura 1](https://github.com/tenoriomatheus/BarcodeLib/blob/master/imgs/marks.png)
-
-Figura 1
 
 ## Codificação dos Dígitos
 Dividimos o códigos em: 1 dígito e 2 grupos. O primeiro dígito fica separado, os próximos 6 dígitos ficam no primeiro grupo e os últimos dígitos ficam no segundo grupo. O primeiro dígito do código de barras não é representado por barras verticais. A função do primeiro dígito é descrita no próximo paragrafo.
