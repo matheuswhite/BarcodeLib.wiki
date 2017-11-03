@@ -82,15 +82,23 @@ Um fator importante em qualquer sistema é a segurança. Um forma de aumentar a 
 
 Para desenhar o código de barras precisamos da **Tabela 1** e da **Tabela 2**. Na implementação da **Tabela 1**, utilizamos um array de _**uint8_t**_ com 10 posições. O índice do array, representa a primeira coluna da **Tabela 1**, enquanto o conteúdo, deste array, representa a segunda coluna. Para a **Tabela 2**, utilizamos o mesmo formato da **Tabela 1**. Isto é, o índice do array representa o dígito e o conteúdo representa a codificação L-code. A codificação R-code é obtida realizando a operação bitwise NOT (\~) na codificação L-code. A codificação G-code é obtida realizando a operação bitwise NOT (\~), na codificação L-code, e invertendo a ordem do byte. Para inverter a ordem de um byte, utilizamos uma função privada. Esta função utiliza somente operação bitwise e deslocamentos.
 
+Em todas as bibliotecas gráficas, é utilizada uma função atômica que permite pintar um pixel da tela. Como o foco dessa biblioteca é em sistemas embarcados, não temos uma função padrão (ou mais utilizada) para pintar um pixel na tela. Assim, devemos permitir, de alguma forma, que o usuário nos diga qual será a função utilizada por ele. Para isto, podemos utilizar um **ponteiro de função**. Deste modo, podemos receber este ponteiro, na inicialização da biblioteca, e guarda-lo numa variável global e estática, para ser utilizada depois.
 
+Entretanto, esta função não pode ser puramente genérica. Devemos definir alguns parâmetros que esta função deve receber. Os dois primeiros parâmetros determinam a posição (**x** e **y**) do pixel que será pintado. Esta posição é determinada por uma base ortonormal, com origem no canto superior esquerdo da tela. Sendo que o eixo x cresce da esquerda para a direita e o eixo y cresce de cima para baixo. Cada eixo possui um alcance de 0 até 65536. Se uma tela, com dimensões maiores do que 65536 pixels, for utilizada, é necessário aumentar o tamanho dos parâmetros x e y. Atualmente, estes parâmetros, são definidos como _**uint16_t**_.
+Outro parâmetro necessário é: a cor que será utilizada para pintar o pixel. Para representar a cor utilizamos um _**uint8_t**_. Deste modo, podemos utilizar 256 cores diferentes. Para representar mais cores, é necessário aumentar o tamanho do parâmetro **cor**.
 
-* Funções Utilitárias
-  * Array de dígitos em string (vice-e-versa)
-  * Número de 64 bits em array de dígitos
-* Desenhar uma barra vertical (clara ou escura)
 * Utilizar uma função genérica para pintar(set) um pixel
 * Guardar a função setPixel numa variável
-* Utilizar operações bitwise
+
+A função principal da biblioteca recebe, como entrada, um array de 13 dígitos, representando o código de barras.
+Como o código de barras pode ser representado de outras formas (_**string**_ ou _**uint64_t**_), foram criadas 4 funções utilitárias, visando o quesito "facilidade de utilização:
+
+* String2Code: Esta função permite transformar uma string de 13 caracteres, em um array de inteiros com 13 posições.
+* Code2String: Esta função permite transformar um array de inteiros com 13 caracteres, em uma string com 13 caracteres.
+* Rawcode2Code: Esta função permite transformar um número inteiro, sem sinal, de 64 bits (uint64_t), em um array de interos com 13 posições.
+* Rawcode2String: Esta função permite transformar um número inteiro, sem sinal, de 64 bits (uint64_t), em uma string com 13 caracteres.
+
+* Desenhar uma barra vertical (clara ou escura)
 * Algoritmo principal
   * Desenhar a quite zone esquerda
   * Desenhar a marca de posição esquerda
@@ -101,9 +109,16 @@ Para desenhar o código de barras precisamos da **Tabela 1** e da **Tabela 2**. 
   * Desenhar a quite zone direita
 
 # Resultados
+
+Para testar a biblioteca foi criado uma sandbox, utilizando C++ e OpenCV. Após os testes realizados na sandbox, a biblioteca foi testada num stm32L1xx, utilizando, como display, um E-paper de 2.9". As imagens dos testes são apresentadas a seguir:
+
 ## Sandbox
 
+![Foto do OpenCV com o código de barras]()
+
 ## E-paper
+
+![Foto real do e-paper com o código de barras]()
 
 # Recomendações e Preocupações
 Em códigos de barras **NÃO SE PODE UTILIZAR A COR VERMELHA**. Como os lasers, dos scanners, utilizam o espectro vermelho, utilizar a cor vermelha nas barras, ou como cor de fundo, pode impossibilitar a leitura do código de barras, por meio desses aparelhos.
