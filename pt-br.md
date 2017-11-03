@@ -25,7 +25,7 @@ As _quiet zones_ são os espaços em brancos antes e depois das barras. As _quit
 ## Marcadores de Posição
 Os marcadores de posição, assim como as _quiet zones_, garantem que o código de barras será lido de forma correta pelos scanners. Existem três marcadores de posição: 1 no início, 1 no centro (após o 7º dígito) e 1 no final. Estes marcadores são formados por barras verticais. 
 
-O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura**, **1 barra clara** e **1 barra escura**. Um exemplo deste marcador se encontra na Figura 1.
+O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura**, **1 barra clara**, **1 barra escura**. Um exemplo deste marcador se encontra na Figura 1.
 
 ![Figura 1]()
 
@@ -86,7 +86,7 @@ Em todas as bibliotecas gráficas, é utilizada uma função atômica que permit
 
 Entretanto, esta função não pode ser puramente genérica. Devemos definir alguns parâmetros que esta função deve receber. Os dois primeiros parâmetros determinam a posição (**x** e **y**) do pixel que será pintado. Esta posição é determinada por uma base ortonormal, com origem no canto superior esquerdo da tela. Sendo que o eixo **x** cresce da esquerda para a direita e o eixo **y** cresce de cima para baixo. Cada eixo possui um alcance de 0 até 65536. Se uma tela, com dimensões maiores do que 65536 pixels, for utilizada, é necessário aumentar o tamanho dos parâmetros **x** e **y**. Atualmente, estes parâmetros, são definidos como _**uint16_t**_. Outro parâmetro necessário é: a **cor** que será utilizada para pintar o pixel. Para representar a cor utilizamos um _**uint8_t**_. Deste modo, podemos utilizar 256 cores diferentes. Para representar mais cores, é necessário aumentar o tamanho do parâmetro **cor**.
 
-Foi definido quatro constantes: **WHITE**, **BLACK**, **BAR_WIDTH**, **BAR_HEIGHT**. As duas primeiras constantes representam a cor clara e a cor escura que será utilizada no código de barras, respectivamente. As duas últimas, representam a largura e altura de cada barra, respectivamente. Existem mais três constantes que **NÃO PODEM SER ALTERADAS**, elas são: **LEFT_QUIET_ZONE_LENGTH**, **RIGHT_QUIET_ZONE_LENGTH**, **CODE_LENGTH**. Se uma destas constantes forem alteras, a biblioteca apresentará problemas na renderização do código de barras.
+Foi definido quatro constantes: **WHITE**, **BLACK**, **BAR_WIDTH**, **BAR_HEIGHT**. As duas primeiras constantes representam a cor clara e a cor escura que será utilizada no código de barras, respectivamente. As duas últimas, representam a largura e altura de cada barra, respectivamente. Existem mais três constantes que _**NÃO PODEM SER ALTERADAS**_, elas são: **LEFT_QUIET_ZONE_LENGTH**, **RIGHT_QUIET_ZONE_LENGTH**, **CODE_LENGTH**. Se uma destas constantes forem alteras, a biblioteca apresentará problemas na renderização do código de barras.
 
 A função principal da biblioteca recebe, como entrada, um array de 13 dígitos, representando o código de barras.
 Como o código de barras pode ser representado de outras formas (_**string**_ ou _**uint64_t**_), foram criadas 4 funções utilitárias, visando o quesito "facilidade de utilização:
@@ -96,15 +96,18 @@ Como o código de barras pode ser representado de outras formas (_**string**_ ou
 * Rawcode2Code: Esta função permite transformar um número inteiro, sem sinal, de 64 bits (uint64_t), em um array de interos com 13 posições.
 * Rawcode2String: Esta função permite transformar um número inteiro, sem sinal, de 64 bits (uint64_t), em uma string com 13 caracteres.
 
-* Desenhar uma barra vertical (clara ou escura)
-* Algoritmo principal
-  * Desenhar a quite zone esquerda
-  * Desenhar a marca de posição esquerda
-  * Desenhar o primeiro grupo de 6 dígitos
-  * Desenhar a marca de posição central
-  * Desenhar o segundo grupo de 6 dígitos
-  * Desenhar a marca de posição direita
-  * Desenhar a quite zone direita
+Com o intuito de deixar o código da função principal mais limpo, foi utilizada uma função auxiliar que desenha as barras verticais. Cada vez que esta função é chamada, a posição x é incrementada de acordo com o valor de **BAR_WIDTH**.
+
+O algoritmo da função principal da biblioteca é descrito a seguir:
+
+* Guardar o primeiro dígito do código de barras (posição 13 do array);
+* Desenhar a quite zone esquerda;
+* Desenhar a marca de posição esquerda;
+* Desenhar o primeiro grupo de 6 dígitos (baseado na tabela **L-code** e no primeiro dígito do código de barras);
+* Desenhar a marca de posição central;
+* Desenhar o segundo grupo de 6 dígitos (baseado na tabela **L-code** e no primeiro dígito do código de barras);
+* Desenhar a marca de posição direita;
+* Desenhar a quite zone direita;
 
 # Resultados
 
