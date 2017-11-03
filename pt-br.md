@@ -1,5 +1,22 @@
 # Sumário
+
 * [[Objetivos|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#objetivos]]
+* [[Embasamento Teórico|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#embasamento-te%C3%B3rico]]
+* [[Algoritmo|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#algoritmo]]
+  * [[Quiet Zones|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#quiet-zones]]
+  * [[Marcadores de Posição|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#marcadores-de-posi%C3%A7%C3%A3o]]
+  * [[Codificação dos Dígitos|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#codifica%C3%A7%C3%A3o-dos-d%C3%ADgitos]]
+* [[Implementação|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#implementa%C3%A7%C3%A3o]]
+  * [[Organização do código|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#organiza%C3%A7%C3%A3o-do-c%C3%B3digo]]
+  * [[Encapsulamento|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#encapsulamento]]
+  * [[Tabelas|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#tabelas]]
+  * [[Callbacks|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#callbacks]]
+  * [[Funções Utilitárias|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#fun%C3%A7%C3%B5es-utilit%C3%A1rias]]
+  * [[Algoritmo Principal|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#algoritmo-principal]]
+* [[Resultados|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#resultados]]
+  * [[Sandbox|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#sandbox]]
+  * [[E-paper|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#e-paper]]
+* [[Recomendações e Preocupações|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#recomenda%C3%A7%C3%B5es-e-preocupa%C3%A7%C3%B5es]]
 
 # Objetivos
 Os objetivos desta biblioteca são: 
