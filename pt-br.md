@@ -78,9 +78,11 @@ Figura 3
 
 * Uso de variáveis estáticas
 * Uso de uma tabela (L-code) e obter as outras através desta
+* Separação em .h e .c
 * Funções Utilitárias
   * Array de dígitos em string (vice-e-versa)
   * Número de 64 bits em array de dígitos
+* Esconder as funções utilitárias no .c
 * Inverter um byte
 * Desenhar uma barra vertical (clara ou escura)
 * Utilizar uma função genérica para pintar(set) um pixel
