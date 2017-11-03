@@ -44,7 +44,7 @@ Todos os dígitos do segundo grupo são codificados de acordo com tipo **R-code*
 
 Tabela 2
 
-![Figura 3]()
+![Figura 3](https://github.com/tenoriomatheus/BarcodeLib/blob/master/imgs/example.png)
 
 # Implementação
 
