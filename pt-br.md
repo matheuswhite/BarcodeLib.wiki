@@ -1,9 +1,9 @@
 # Objetivos
-Os objetivos deste projeto são: 
-* Provê uma biblioteca para desenhar códigos de barras.
-* Fácil utilização
-* Independência da arquitetura
-* Otimização para dispositivos embarcados
+Os objetivos desta biblioteca são: 
+* Provê uma biblioteca para desenhar códigos de barras, em sistemas embarcados;
+* Fácil utilização da biblioteca;
+* Independência da arquitetura;
+* Otimização para dispositivos embarcados.
 
 # Embasamento Teórico
 No mundo dos códigos de barras existem diversos padrões, para os mais diversos fins. Entretanto nesse projeto será adotado somente um deles, o EAN-13. 
@@ -25,11 +25,11 @@ As *quiet zones* são os espaços em brancos antes e depois das barras. As *quit
 ## Marcadores de Posição
 Os marcadores de posição, assim como as *quiet zones*, garantem que o código de barras será lido de forma correta pelos scanners. Existem três marcadores de posição: 1 no início, 1 no centro (após o 7º dígito) e 1 no final. Estes marcadores são formados por barras verticais. 
 
-O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura, 1 barra clara e 1 barra escura**. Um exemplo deste marcador se encontra na Figura 1.
+O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura**, **1 barra clara** e **1 barra escura**. Um exemplo deste marcador se encontra na Figura 1.
 
 ![Figura 1]()
 
-O marcador do centro, exemplificado na Figura 2, possui 5 barras e o seguinte formato: **1 barra clara, 1 barra escura, 1 barra clara, 1 barra escura, 1 barra clara**.
+O marcador do centro, exemplificado na Figura 2, possui 5 barras e o seguinte formato: **1 barra clara**, **1 barra escura**, **1 barra clara**, **1 barra escura**, **1 barra clara**.
 
 ![Figura 2]()
 
@@ -76,16 +76,17 @@ Figura 3
 
 # Implementação
 
+A separação em dois arquivos: um _header_ (.h) e um _source_ (.c), foi escolhida para oferecer uma maior organização e clareza para os usuários da biblioteca. Assim, podemos obter os protótipos das funções no arquivo _header_ e suas implementações no arquivo _source_.
 
-Um ponto importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis, e algumas funções, dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficaram "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis, ou funções, somente no módulo onde foram declaradas.
+Um fator importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis, e algumas funções, dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficarão "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis, ou funções, somente no módulo onde foram declaradas.
+
+Para desenhar o código de barras precisamos da **Tabela 1** e da **Tabela 2**. Na implementação da **Tabela 1**, utilizamos um array de _**uint8_t**_ com 10 posições. O índice do array, representa a primeira coluna da **Tabela 1**, enquanto o conteúdo, deste array, representa a segunda coluna. Para a **Tabela 2**, utilizamos o mesmo formato da **Tabela 1**. Isto é, o índice do array representa o dígito e o conteúdo representa a codificação L-code. A codificação R-code é obtida realizando a operação bitwise NOT (~) na codificação L-code. A codificação G-code é obtida realizando a operação bitwise NOT (~), na codificação L-code, e invertendo a ordem do byte. Para inverter a ordem de um byte, utilizamos uma função privada. Esta função utiliza somente operação bitwise e deslocamentos.
 
 
-* Uso de uma tabela (L-code) e obter as outras através desta
-* Separação em .h e .c
+
 * Funções Utilitárias
   * Array de dígitos em string (vice-e-versa)
   * Número de 64 bits em array de dígitos
-* Inverter um byte
 * Desenhar uma barra vertical (clara ou escura)
 * Utilizar uma função genérica para pintar(set) um pixel
 * Guardar a função setPixel numa variável
