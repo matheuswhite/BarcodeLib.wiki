@@ -38,13 +38,39 @@ Dividimos o códigos em 1 dígito e 2 grupos. O primeiro dígito fica separado, 
 
 Para desenhar as barras do primeiro grupo, existe dois tipos de codificação possíveis: **L-code, G-code**. A codificação dos dígitos são independentes entre si. Ou seja, a codificação do segundo dígito pode seguir a codificação **L-code**, enquanto o terceiro dígito pode seguir a codificação **G-code**. A codificação de cada dígito, será determinada pelo primeiro dígito. A **Tabela 1** é utilizada para fazer a correspondência entre: o primeiro dígito do código e as codificações que serão utilizadas.
 
+| Primeiro dígito | Primeiro grupo de 6 dígitos |
+|:---------------:|:---------------------------:|
+|        0        |            LLLLLL           |
+|        1        |            LLGLGG           |
+|        2        |            LLGGLG           |
+|        3        |            LLGGGL           |
+|        4        |            LGLLGG           |
+|        5        |            LGGLLG           |
+|        6        |            LGGGLL           |
+|        7        |            LGLGLG           |
+|        8        |            LGLGGL           |
+|        9        |            LGGLGL           |
+
 Tabela 1
 
 Todos os dígitos do segundo grupo são codificados de acordo com tipo **R-code**. As tabelas da codificação **L-code, G-code e R-code** são descritas na Tabela 2. Um exemplo desta codificação é mostrado na Figura 3.
 
+| Dígito | L-code | G-code | R-code |
+|:------:|:------:|:------:|:------:|
+|   0    |0001101|0100111|1110010|
+|   1    |0011001|0110011|1100110|
+|   2    |0010011|0011011|1101100|
+|   3    |0111101|0100001|1000010|
+|   4    |0100011|0011101|1011100|
+|   5    |0110001|0111001|1001110|
+|   6    |0101111|0000101|1010000|
+|   7    |0111011|0010001|1000100|
+|   8    |0110111|0001001|1001000|
+|   9    |0001011|0010111|1110100|
 Tabela 2
 
 ![Figura 3](https://github.com/tenoriomatheus/BarcodeLib/blob/master/imgs/example.png)
+Figura 3
 
 # Implementação
 
