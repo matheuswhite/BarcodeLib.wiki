@@ -1,5 +1,5 @@
 # Sumário
-* [[Objetivos|Objetivos]]
+* [[Objetivos|https://github.com/tenoriomatheus/BarcodeLib/wiki/pt-br#objetivos]]
 
 # Objetivos
 Os objetivos desta biblioteca são: 
