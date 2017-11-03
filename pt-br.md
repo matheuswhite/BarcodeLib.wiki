@@ -76,6 +76,24 @@ Figura 3
 
 # Implementação
 
+* Uso de variáveis estáticas
+* Uso de uma tabela (L-code) e obter as outras através desta
+* Funções Utilitárias
+  * Array de dígitos em string (vice-e-versa)
+  * Número de 64 bits em array de dígitos
+* Inverter um byte
+* Desenhar uma barra vertical (clara ou escura)
+* Utilizar uma função genérica para pintar(set) um pixel
+* Guardar a função setPixel numa variável
+* Utilizar operações bitwise
+* Algoritmo principal
+  * Desenhar a quite zone esquerda
+  * Desenhar a marca de posição esquerda
+  * Desenhar o primeiro grupo de 6 dígitos
+  * Desenhar a marca de posição central
+  * Desenhar o segundo grupo de 6 dígitos
+  * Desenhar a marca de posição direita
+  * Desenhar a quite zone direita
 
 # Recomendações e Preocupações
 Em códigos de barras **NÃO SE PODE UTILIZAR A COR VERMELHA**. Como os lasers, dos scanners, utilizam o espectro vermelho, utilizar a cor vermelha nas barras, ou como cor de fundo, pode impossibilitar a leitura do código de barras, por meio desses aparelhos.
