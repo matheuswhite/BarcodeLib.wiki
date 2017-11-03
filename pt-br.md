@@ -17,13 +17,13 @@ Os 13 dígitos do EAN-13 pode ser dividido como quatro grupos:
 * Dígito verificador   - último dígito do código, responsável por detectar possíveis erros no código.
 
 # Algoritmo
-Um código de barras é composto, não só de números, representados por barras, mas também por marcadores. Existem dois tipos de marcadores, as *Quiet Zones* e os Marcadores de Posição.
+Um código de barras é composto, não só de números, representados por barras, mas também por marcadores. Existem dois tipos de marcadores, as _Quiet Zones_ e os Marcadores de Posição.
 
-## *Quiet Zones*
-As *quiet zones* são os espaços em brancos antes e depois das barras. As *quite zones* são utilizadas para garantir que a leitura, dos scanners de códigos de barras, serão feitas corretamente. A *quiet zone* da esquerda é composta de 11 barras claras. Enquanto a *quiet zone* da direita é composta de 7 barras claras.
+## _Quiet Zones_
+As _quiet zones_ são os espaços em brancos antes e depois das barras. As _quite zones_ são utilizadas para garantir que a leitura, dos scanners de códigos de barras, serão feitas corretamente. A _quiet zone_ da esquerda é composta de 11 barras claras. Enquanto a _quiet zone_ da direita é composta de 7 barras claras.
 
 ## Marcadores de Posição
-Os marcadores de posição, assim como as *quiet zones*, garantem que o código de barras será lido de forma correta pelos scanners. Existem três marcadores de posição: 1 no início, 1 no centro (após o 7º dígito) e 1 no final. Estes marcadores são formados por barras verticais. 
+Os marcadores de posição, assim como as _quiet zones_, garantem que o código de barras será lido de forma correta pelos scanners. Existem três marcadores de posição: 1 no início, 1 no centro (após o 7º dígito) e 1 no final. Estes marcadores são formados por barras verticais. 
 
 O marcador do início e do final são compostos por 3 barras e possuem o mesmo formato: **1 barra escura**, **1 barra clara** e **1 barra escura**. Um exemplo deste marcador se encontra na Figura 1.
 
@@ -80,7 +80,7 @@ A separação em dois arquivos: um _header_ (.h) e um _source_ (.c), foi escolhi
 
 Um fator importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis, e algumas funções, dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficarão "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis, ou funções, somente no módulo onde foram declaradas.
 
-Para desenhar o código de barras precisamos da **Tabela 1** e da **Tabela 2**. Na implementação da **Tabela 1**, utilizamos um array de _**uint8_t**_ com 10 posições. O índice do array, representa a primeira coluna da **Tabela 1**, enquanto o conteúdo, deste array, representa a segunda coluna. Para a **Tabela 2**, utilizamos o mesmo formato da **Tabela 1**. Isto é, o índice do array representa o dígito e o conteúdo representa a codificação L-code. A codificação R-code é obtida realizando a operação bitwise NOT (~) na codificação L-code. A codificação G-code é obtida realizando a operação bitwise NOT (~), na codificação L-code, e invertendo a ordem do byte. Para inverter a ordem de um byte, utilizamos uma função privada. Esta função utiliza somente operação bitwise e deslocamentos.
+Para desenhar o código de barras precisamos da **Tabela 1** e da **Tabela 2**. Na implementação da **Tabela 1**, utilizamos um array de _**uint8_t**_ com 10 posições. O índice do array, representa a primeira coluna da **Tabela 1**, enquanto o conteúdo, deste array, representa a segunda coluna. Para a **Tabela 2**, utilizamos o mesmo formato da **Tabela 1**. Isto é, o índice do array representa o dígito e o conteúdo representa a codificação L-code. A codificação R-code é obtida realizando a operação bitwise NOT (\~) na codificação L-code. A codificação G-code é obtida realizando a operação bitwise NOT (\~), na codificação L-code, e invertendo a ordem do byte. Para inverter a ordem de um byte, utilizamos uma função privada. Esta função utiliza somente operação bitwise e deslocamentos.
 
 
 
