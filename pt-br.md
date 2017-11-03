@@ -74,13 +74,15 @@ Figura 2
 
 # Implementação
 
+## Organização do código
+
 A separação em dois arquivos: um _header_ (.h) e um _source_ (.c), foi escolhida para oferecer uma maior organização e clareza para os usuários da biblioteca. Assim, podemos obter os protótipos das funções no arquivo _header_ e suas implementações no arquivo _source_.
 
-***
+## Encapsulamento
 
 Um fator importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis, e algumas funções, dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficarão "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis, ou funções, somente no módulo onde foram declaradas.
 
-***
+## Tabelas
 
 Para desenhar o código de barras precisamos da **Tabela 1** e da **Tabela 2**. 
 
@@ -92,7 +94,7 @@ A codificação R-code é obtida realizando a operação bitwise NOT (\~) na cod
 
 Para inverter a ordem de um byte, utilizamos uma função privada. Esta função utiliza somente operações bitwise e deslocamentos.
 
-***
+## Callbacks
 
 Em todas as bibliotecas gráficas, é utilizada uma função atômica que permite pintar um pixel da tela. Como o foco dessa biblioteca é em sistemas embarcados, não temos uma função padrão (ou mais utilizada) para pintar um pixel na tela. Assim, devemos permitir, de alguma forma, que o usuário nos diga qual será a função utilizada por ele. Para isto, podemos utilizar um **ponteiro de função**. Deste modo, podemos receber este ponteiro, na inicialização da biblioteca, e guarda-lo numa variável global e estática, para ser utilizada depois.
 
@@ -102,7 +104,7 @@ Os dois primeiros parâmetros determinam a posição (**x** e **y**) do pixel qu
 
 Outro parâmetro necessário é: a **cor** que será utilizada para pintar o pixel. Para representar a cor utilizamos um _**uint8_t**_. Deste modo, podemos utilizar 256 cores diferentes. Para representar mais cores, é necessário aumentar o tamanho do parâmetro **cor**.
 
-***
+## Funções Utilitárias
 
 A função principal da biblioteca recebe, como entrada, um array de 13 dígitos, representando o código de barras.
 Como o código de barras pode ser representado de outras formas (_**string**_ ou _**uint64_t**_), foram criadas 4 funções utilitárias, visando o quesito "facilidade de utilização:
@@ -112,11 +114,11 @@ Como o código de barras pode ser representado de outras formas (_**string**_ ou
 * Rawcode2Code: Esta função permite transformar um número inteiro, sem sinal, de 64 bits (uint64_t), em um array de interos com 13 posições.
 * Rawcode2String: Esta função permite transformar um número inteiro, sem sinal, de 64 bits (uint64_t), em uma string com 13 caracteres.
 
-Com o intuito de deixar o código da função principal mais limpo, foi utilizada uma função auxiliar que desenha as barras verticais. Cada vez que esta função é chamada, a posição x é incrementada de acordo com o valor de **BAR_WIDTH**.
+Com o intuito de deixar o código da função principal mais limpo, foi utilizada uma função auxiliar privada que desenha as barras verticais. Cada vez que esta função é chamada, a posição x é incrementada de acordo com o valor de **BAR_WIDTH**.
 
-***
+## Algoritmo Principal
 
-O algoritmo da função principal da biblioteca é descrito a seguir:
+O algoritmo da função principal, utilizado para desenhar o código de barras, é descrito a seguir:
 
 * Guardar o primeiro dígito do código de barras (posição 13 do array);
 * Desenhar a quite zone esquerda;
