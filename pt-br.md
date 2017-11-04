@@ -155,7 +155,7 @@ Para testar a biblioteca foi criado uma sandbox, utilizando C++ e OpenCV. Após 
 
 ## Sandbox
 
-![Foto do OpenCV com o código de barras]()
+![Foto do OpenCV com o código de barras](https://github.com/tenoriomatheus/BarcodeLib/blob/master/imgs/Epaper%202.9"_screenshot_04.11.2017.png)
 
 ## E-paper
 
