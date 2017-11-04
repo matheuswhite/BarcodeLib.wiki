@@ -100,7 +100,7 @@ A separação em dois arquivos: um _header_ (.h) e um _source_ (.c), foi escolhi
 
 ## Encapsulamento
 
-Um fator importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis, e algumas funções, dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficarão "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis, ou funções, somente no módulo onde foram declaradas.
+Um fator importante em qualquer sistema é a segurança. Um forma de aumentar a segurança do sistema é encapsular as variáveis dentro de seus módulos. Ou seja, torna-las invisíveis a qualquer outra parte externa ao módulo onde foram declaradas. Para garantir que estas variáveis ficarão "escondidas" dentro dos módulos, utilizaremos a palavra reservada _**static**_. Esta palavra reservada, quando utilizada em variáveis globais, delimitam a utilização das variáveis somente no módulo onde foram declaradas.
 
 ## Tabelas
 
