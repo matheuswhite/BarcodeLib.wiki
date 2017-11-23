@@ -159,7 +159,7 @@ Para testar a biblioteca foi criado uma sandbox, utilizando C++ e OpenCV. Após 
 
 ## E-paper
 
-![Foto real do e-paper com o código de barras]()
+![Foto real do e-paper com o código de barras](https://github.com/tenoriomatheus/BarcodeLib/blob/master/imgs/Barcode_example.jpg)
 
 # Recomendações e Preocupações
 Em códigos de barras **NÃO SE PODE UTILIZAR A COR VERMELHA**. Como os lasers, dos scanners, utilizam o espectro vermelho, utilizar a cor vermelha nas barras, ou como cor de fundo, pode impossibilitar a leitura do código de barras, por meio desses aparelhos.
